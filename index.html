@@ -146,7 +146,7 @@ function renderPanel(){
   const bestGw={};played.forEach(g=>{bestGw[g]=Math.max(...DATA.managers.map(m=>gwPts(m,g)));});
   let note;
   if(st==="next") note=`Round ${r.n} starts at GW${r.from}. Everyone is on 0. ${r.from>1?`Scores will count from the totals captured at the end of GW${r.from-1}.`:""}`;
-  else if(st==="live") note=`${played.length} of ${r.to-r.from+1} gameweeks played. Round score = current total − total captured at GW${r.from-1}.`;
+  else if(st==="live") note=`${played.length} of ${r.to-r.from+1} gameweeks played${DATA.liveGw===DATA.lastGw?` (GW${DATA.lastGw} still in progress, points can still change)`:""}. Round score = current total − total captured at GW${r.from-1}.`;
   else note=r.from===1?`Final. Round 1 score is the overall total at the end of GW10.`:`Final. Round score = total at GW${r.to} − total captured at GW${r.from-1}.`;
   const winner=st==="done"?rows.filter(x=>x.pos===1):[];
   const showBase=r.from>1;
@@ -191,7 +191,7 @@ document.getElementById("who").addEventListener("change",e=>{
 function render(){
   renderWho();
   renderTabs();renderPanel();renderLedger();
-  document.getElementById("statusGw").textContent="GW"+DATA.lastGw;
+  document.getElementById("statusGw").textContent="GW"+DATA.lastGw+(DATA.liveGw===DATA.lastGw?" · live":"");
 }
 
 async function boot(){
